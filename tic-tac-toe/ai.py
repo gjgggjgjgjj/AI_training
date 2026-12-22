@@ -34,3 +34,21 @@ class AI(nn.Module):
         index = random.randint(0, leRange - 1)
         move = moves[index]
         return move
+
+#Book - "Deep Learning Patterns and Practices"
+#book follow along
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+
+class TensorAI():
+
+    def __init__(self):
+
+        #here we already have a basic neural network
+        #with 13 being the input shape then into 10 nodes of the input layer then hidden layer then into a one node output layer        self.inputs = Input((13,))
+        self.input = Dense(10)(self.inputs)
+        self.hidden = Dense(10)(self.input)
+        self.output = Dense(1)(self.hidden)
+        self.model = Model(inputs, output)
+
+
